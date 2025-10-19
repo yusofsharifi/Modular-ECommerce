@@ -1,0 +1,52 @@
+version: '3.8'
+services:
+  api-gateway:
+    build: ./api_gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - INTERNAL_API_KEY=supersecretkey
+      - AUTH_SERVICE_URL=http://auth:8000
+      - PRODUCTS_SERVICE_URL=http://products:8000
+      - ANALYTICS_SERVICE_URL=http://analytics:8001
+      - CMS_SERVICE_URL=http://cms:8002
+      - REDIS_HOST=redis
+    depends_on:
+      - auth
+      - products
+      - analytics
+      - cms
+      - redis
+
+  auth:
+    build: ./auth
+    expose: 
+      - "8000"
+    environment:
+      - INTERNAL_API_KEY=supersecretkey
+
+  products:
+    build: ./products
+    expose:
+      - "8000"
+    environment:
+      - INTERNAL_API_KEY=supersecretkey
+
+  analytics:
+    build: ./analytics_service
+    expose:
+      - "8001"
+    environment:
+      - INTERNAL_API_KEY=supersecretkey
+
+  cms:
+    build: ./cms
+    expose:
+      - "8002"
+    environment:
+      - INTERNAL_API_KEY=supersecretkey
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"

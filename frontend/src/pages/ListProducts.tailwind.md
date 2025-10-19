@@ -1,0 +1,11 @@
+- Container: `max-w-6xl mx-auto p-4`
+- Search/filter row: `flex flex-col md:flex-row gap-4 mb-4`
+- Inputs: `border rounded px-3 py-2 w-full md:w-1/3` (search), `md:w-1/6` (price)
+- Product grid: `grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6`
+- Card: `bg-white shadow rounded p-4 flex flex-col`
+- Image: `h-40 object-cover mb-2 rounded`
+- Title: `font-bold mb-1`
+- Brand: `text-sm text-gray-500`
+- Price: `mt-auto font-semibold text-green-600`
+- Pagination: `flex items-center justify-center gap-2 mt-6`
+- Button: `px-3 py-1 rounded bg-gray-200`
